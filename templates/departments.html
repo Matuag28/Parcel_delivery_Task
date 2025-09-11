@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<h1 class='mb-4'>Departments</h1>
+<a href='/departments/add' class='btn btn-primary mb-3'>Add Department</a>
+<table class='table table-striped table-bordered'>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Rule</th>
+      <th>Actions</th>
+      <th>Assigned Parcels</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for dept in departments %}
+      <tr>
+        <td>{{ dept[0] }}</td>
+        <td>{{ dept[1] }}</td>
+        <td>{{ dept[2] }}</td>
+        <td>
+          <a href='/departments/edit/{{ dept[0] }}' class='btn btn-sm btn-info me-1'>Edit</a>
+          <a href='/departments/delete/{{ dept[0] }}' class='btn btn-sm btn-danger'>Delete</a>
+        </td>
+        <td>
+          {% if dept_parcels[dept[0]] %}
+            <table class='table table-sm table-bordered'>
+              <thead>
+                <tr>
+                  <th>Parcel ID</th>
+                  <th>Weight</th>
+                  <th>Value</th>
+                  <th>Recipient</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in dept_parcels[dept[0]] %}
+                  <tr>
+                    <td>{{ p.parcel_id }}</td>
+                    <td>{{ p.weight }}</td>
+                    <td>{{ p.value }}</td>
+                    <td>{{ p.recipient }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            No parcels assigned
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %} 

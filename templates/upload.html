@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Upload XML File{% endblock %}
+{% block content %}
+<h1 class="mb-4">Upload an XML file to process and save parcels to the database</h1>
+<form method="post" enctype="multipart/form-data" class="mb-3">
+  <input type="file" name="file" class="form-control mb-2">
+  <input type="submit" value="Upload" class="btn btn-primary">
+</form>
+{% if message %}
+  <div class="alert alert-success mt-4">{{ message }}</div>
+{% endif %}
+{% endblock %} 
